@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bulk Circuit — Gilbert &amp; Scottsdale</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#22303A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bulk Circuit">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22303A; --bg:#F1E9D6; --card:#FBF7EE; --gold:#D9A62E; --gold-dim:#B98A1F;
+    --sage:#6E7F58; --rust:#9C4A2E; --line:#D8CDB2; --muted:#7A7566;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; min-height:100vh; -webkit-font-smoothing:antialiased;}
+  .band{background:var(--ink); color:var(--bg); padding:22px 24px 26px; position:relative; overflow:hidden;}
+  .band::after{content:""; position:absolute; right:-40px; top:-60px; width:220px; height:220px; border:2px solid rgba(241,233,214,0.08); border-radius:50%;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin:0 0 6px;}
+  h1{font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(26px,6vw,36px); letter-spacing:0.01em; margin:0; text-transform:uppercase;}
+  .sub{font-size:13px; color:#C9C2AD; margin-top:6px; max-width:560px;}
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 60px;}
+  .subscribe-bar{margin-top:-18px; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow:0 10px 30px -18px rgba(34,48,58,0.4);}
+  .subscribe-bar .txt{font-size:12.5px; color:var(--muted);}
+  .btn{font-family:'Inter',sans-serif; font-weight:600; font-size:13px; padding:9px 14px; border-radius:3px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; border:1px solid transparent; cursor:pointer;}
+  .btn-primary{background:var(--ink); color:var(--bg);}
+  .btn-primary:hover{background:#2E4150;}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn[disabled]{opacity:0.5; cursor:default;}
+  .section-label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin:30px 0 12px; display:flex; align-items:center; gap:10px;}
+  .section-label::after{content:""; flex:1; height:1px; background:var(--line);}
+  .now-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:640px){ .now-grid{grid-template-columns:1fr;} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:18px 18px 16px;}
+  .card.live{border-color:var(--sage); box-shadow:0 0 0 1px var(--sage) inset;}
+  .card.scout{border-color:var(--gold);}
+  .state-tag{display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; padding:5px 10px; border-radius:100px; margin-bottom:12px;}
+  .state-live{background:rgba(110,127,88,0.16); color:var(--sage);}
+  .state-scout{background:rgba(217,166,46,0.18); color:var(--gold-dim);}
+  .state-upcoming{background:rgba(122,117,102,0.14); color:var(--muted);}
+  .dot{width:7px; height:7px; border-radius:50%; background:currentColor;}
+  .state-live .dot{animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  .card-city{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;}
+  .card-name{font-family:'Oswald',sans-serif; font-size:clamp(20px,4vw,24px); font-weight:600; margin:2px 0 8px; color:var(--rust);}
+  .card-meta{font-size:12.5px; color:var(--ink); opacity:0.75; margin-bottom:14px;}
+  .opts{display:flex; flex-direction:column; gap:8px;}
+  .opt{display:flex; justify-content:space-between; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:4px; padding:10px 12px;}
+  .opt-name{font-weight:600; font-size:13px;}
+  .opt-addr{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin-top:2px;}
+  .opt-links{display:flex; gap:12px; flex-shrink:0;}
+  .opt-links a{font-size:11.5px; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--gold); white-space:nowrap;}
+  .opt-links a:hover{color:var(--gold-dim);}
+  .no-dest{font-size:12px; color:var(--muted); font-style:italic;}
+  .deck-row{display:flex; flex-direction:column; gap:8px;}
+  .deck{display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:11px 14px;}
+  .deck-left .deck-city{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase;}
+  .deck-left .deck-name{font-weight:600; font-size:13.5px; margin-top:1px;}
+  .deck-right{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right; white-space:nowrap;}
+  .empty{font-size:13px; color:var(--muted); padding:20px 0;}
+  .flag{color:var(--gold-dim); font-size:10.5px; margin-left:6px;}
+  .note{margin-top:30px; font-size:12.5px; color:var(--muted); line-height:1.6; border-top:1px solid var(--line); padding-top:16px;}
+  .note b{color:var(--ink);}
+  .modal-backdrop{position:fixed; inset:0; background:rgba(34,48,58,0.5); display:none; align-items:center; justify-content:center; padding:20px; z-index:10;}
+  .modal-backdrop.open{display:flex;}
+  .modal{background:var(--card); border-radius:6px; padding:20px; max-width:480px; width:100%;}
+  .modal h3{font-family:'Oswald',sans-serif; margin:0 0 10px;}
+  .modal textarea{width:100%; height:120px; font-family:'IBM Plex Mono',monospace; font-size:11px; padding:8px; border:1px solid var(--line); border-radius:4px; background:#fff;}
+  .modal p{font-size:12.5px; color:var(--muted); line-height:1.5;}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <p class="eyebrow">Field Route · Gilbert + Scottsdale</p>
+  <h1>Bulk Circuit</h1>
+  <p class="sub">Both towns' bulk-trash rotations in one view — where curb finds are live or about to be, right now.</p>
+</div>
+
+<div class="wrap">
+  <div class="subscribe-bar">
+    <div class="txt" id="subscribeText">Install this app to your home screen, then subscribe to get a push each morning at 5:30 AM telling you where to go.</div>
+    <button class="btn btn-primary" id="subscribeBtn">Enable morning alert</button>
+  </div>
+
+  <div class="section-label">Happening now</div>
+  <div class="now-grid" id="nowGrid"></div>
+
+  <div class="section-label">On deck</div>
+  <div class="deck-row" id="deckRow"></div>
+
+  <div class="note">
+    <b>How this works:</b> Scottsdale rotates four geographic areas through the month (Area 2, 3, 4, then 1), one Monday-start collection week each; items can hit the curb the Friday before. Gilbert rotates five zones on a 5-week cycle (D, E, A, B, C), with the truck on each zone's normal trash day and items out as early as the Saturday before. Dates are verified directly against each city's official lookup tool through December 2026 — anything projected beyond that is flagged and worth a quick recheck.
+  </div>
+</div>
+
+<div class="modal-backdrop" id="subModal">
+  <div class="modal">
+    <h3>One-time setup</h3>
+    <p id="modalHelp">Copy this and add it as the <code>PUSH_SUBSCRIPTION</code> environment variable in your Vercel project (Settings → Environment Variables), then redeploy. This only needs to be done once — the daily push job reads it from there.</p>
+    <textarea id="subJson" readonly></textarea>
+    <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-ghost" id="copyBtn">Copy</button>
+      <button class="btn btn-primary" id="closeModalBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="/schedule.js"></script>
+<script>
+async function loadData() {
+  const res = await fetch('/pickup-schedule-data.json', { cache: 'no-store' });
+  return res.json();
+}
+
+function renderNow(result) {
+  const grid = document.getElementById('nowGrid');
+  const activeItems = result.scottsdale.concat(result.gilbert).filter(a => a.active);
+  if (activeItems.length === 0) {
+    grid.innerHTML = '<div class="empty">Nothing live or scouting in either city today.</div>';
+    return;
+  }
+  grid.innerHTML = activeItems.map(a => {
+    const w = a.active.window;
+    const state = a.active.state;
+    const tag = state === 'live'
+      ? '<span class="state-tag state-live"><span class="dot"></span>Collection live</span>'
+      : '<span class="state-tag state-scout"><span class="dot"></span>Scouting window</span>';
+    const meta = state === 'live'
+      ? `Crew working this area now through ${Schedule.fmt(w.collectEnd)}.`
+      : `Official start ${Schedule.fmt(w.mon)} — items may already be at the curb (early-placement rule).`;
+    const flag = w.verified ? '' : '<span class="flag">PROJECTED</span>';
+    const dest = a.destinations && a.destinations.length
+      ? `<div class="opts">${a.destinations.map(d => `
+          <div class="opt">
+            <div>
+              <div class="opt-name">${d.name}${d.verified ? ' <span style="color:var(--sage);font-size:10.5px;">(verified)</span>' : ''}</div>
+              <div class="opt-addr">${d.address}</div>
+            </div>
+            <div class="opt-links">
+              ${d.lat != null ? `<a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}">Drive</a>
+              <a target="_blank" href="https://www.google.com/maps?layer=c&cbll=${d.lat},${d.lon}">Street View</a>` : '<span class="no-dest">no coords yet</span>'}
+            </div>
+          </div>`).join('')}</div>`
+      : '<div class="no-dest">No candidate destinations logged for this zone yet.</div>';
+    return `<div class="card ${state}">
+      <div class="card-city">${a.city}${flag}</div>
+      ${tag}
+      <div class="card-name">${a.label}</div>
+      <div class="card-meta">${a.region}<br>${meta}</div>
+      ${dest}
+    </div>`;
+  }).join('');
+}
+
+function renderDeck(result) {
+  const row = document.getElementById('deckRow');
+  const items = result.scottsdale.concat(result.gilbert)
+    .filter(a => a.upcoming)
+    .sort((a, b) => a.upcoming.daysOut - b.upcoming.daysOut);
+  if (items.length === 0) {
+    row.innerHTML = '<div class="empty">No upcoming windows found.</div>';
+    return;
+  }
+  row.innerHTML = items.map(a => {
+    const flag = a.upcoming.window.verified ? '' : ' <span class="flag">PROJECTED</span>';
+    return `<div class="deck">
+      <div class="deck-left">
+        <div class="deck-city">${a.city}${flag}</div>
+        <div class="deck-name">${a.label}</div>
+      </div>
+      <div class="deck-right">${a.upcoming.daysOut}d out · ${Schedule.fmt(a.upcoming.window.mon)}</div>
+    </div>`;
+  }).join('');
+}
+
+loadData().then(data => {
+  const result = Schedule.computeAll(data, new Date());
+  renderNow(result);
+  renderDeck(result);
+});
+
+// ---- PWA install + push subscribe ----
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+
+const VAPID_PUBLIC_KEY = "BOKodG2dGG3TWk5d0iBh-1RUV6BSa4giJfM-7eeNXI6TsQZZu6lvWm8rm8ZjuPu5vS489XVXstlPUkHhtfPyPoo";
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64);
+  return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+}
+
+document.getElementById('subscribeBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('subscribeBtn');
+  const text = document.getElementById('subscribeText');
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    text.textContent = 'Push not supported in this browser context — install to home screen first, then open from there.';
+    return;
+  }
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') {
+      text.textContent = 'Notification permission was not granted.';
+      return;
+    }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }
+    document.getElementById('subJson').value = JSON.stringify(sub.toJSON(), null, 2);
+    document.getElementById('subModal').classList.add('open');
+    btn.textContent = 'Subscribed ✓';
+    btn.disabled = true;
+  } catch (err) {
+    text.textContent = 'Subscribe failed: ' + err.message;
+  }
+});
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const ta = document.getElementById('subJson');
+  ta.select();
+  document.execCommand('copy');
+});
+document.getElementById('closeModalBtn').addEventListener('click', () => {
+  document.getElementById('subModal').classList.remove('open');
+});
+</script>
+</body>
+</html>

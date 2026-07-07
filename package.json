@@ -1,0 +1,9 @@
+{
+  "name": "bulk-circuit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily bulk-pickup flyer route app for Gilbert + Scottsdale, AZ",
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
